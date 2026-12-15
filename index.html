@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Telemedicine Deficit Intelligence Portal</title>
+<meta name="claude:search" content="Telemedicine deficit portal for West Bengal NHM. Upload the daily Referred Summary and Received Summary Excel files to generate the district-wise and zone-wise spoke (AAM) and hub doctor deficit report with KPIs, insights, zone rings, charts, rankings and a sortable table. Similar to a health analytics dashboard.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🩺</text></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="w hr"><div class="chip"><img id="lg1" alt="Government of West Bengal"><img id="lg2" alt="National Health Mission West Bengal"></div><div><h1>Telemedicine Deficit Intelligence Portal</h1><p id="asof">Upload the daily Referred and Received Summary to generate the district-wise deficit report</p></div></div></header>
+<main>
+ <section class="card"><div class="up">
+  <label class="dz" id="d1"><span class="ic">📤</span><div><b>Referred Summary</b><span id="n1">Spoke (AAM) data · .xlsx</span></div><input type="file" id="f1" accept=".xlsx,.xls,.xlsm" hidden></label>
+  <label class="dz" id="d2"><span class="ic">📥</span><div><b>Received Summary</b><span id="n2">Hub doctor data · .xlsx</span></div><input type="file" id="f2" accept=".xlsx,.xls,.xlsm" hidden></label>
+  <div class="act"><button class="go" id="go" disabled>Generate deficit report</button><button class="rs" id="rs">↺ Reset</button></div>
+ </div>
+ <div class="rt"><label>Report date<input type="date" id="rd"></label><label>Report time<input type="time" id="rtm" value="10:15"></label><div class="seg" id="tq"><button data-t="10:15">10:15 AM</button><button data-t="12:15">12:15 PM</button><button data-t="14:15">2:15 PM</button></div><span class="m" style="margin:0">Date and time printed on PNG and Excel reports</span></div>
+ <div id="msg"></div></section>
+ <div id="app">
+  <div class="card export-panel" style="margin-top:14px">
+   <div class="bar"><div><b>Export report</b><div class="m" style="margin:0">Ultra HD PNG and colour-coded Excel · choose statewide or a separate zone</div></div><label class="export-scope">Export scope <select id="exportZone"><option value="0">West Bengal (All zones)</option><option value="1">Zone I</option><option value="2">Zone II</option><option value="3">Zone III</option><option value="4">Zone IV</option><option value="5">Zone V</option><option value="6">Zone VI</option></select></label></div>
+   <div class="export-actions"><div><b>Spoke deficit</b><button class="pb pri" id="e1">⬇ HD PNG</button><button class="pb" id="x1">⬇ Excel</button></div><div><b>Doctor deficit</b><button class="pb pri" id="e2">⬇ HD PNG</button><button class="pb" id="x2">⬇ Excel</button></div></div>
+   <p class="m" style="margin:10px 0 0">PNG and Excel use the selected export scope, independent of the dashboard search and filter. For clearer WhatsApp sharing, send zone PNGs or attach as documents.</p>
+  </div>
+  <h2>Statewide snapshot</h2><section class="g k" id="kpis"></section>
+  <h2>At a glance</h2><section class="g dn"><div class="card"><b>Spoke (AAM) activation</b><div class="cv"><canvas id="c4"></canvas></div></div><div class="card"><b>Doctor staffing</b><div class="cv"><canvas id="c5"></canvas></div></div><div class="card"><b>Active AAM share by zone</b><div class="cv"><canvas id="c6"></canvas></div></div></section>
+  <h2>Key insights</h2><section class="ins" id="ins"></section>
+  <h2>Zone-wise status <small>click a zone to filter everything below · red = deficit above 50%</small></h2><section class="g z" id="zones"></section>
+  <h2>Zone analysis</h2>
+  <section class="g ch">
+   <div class="card"><b>Doctors: required vs active</b><div class="cv"><canvas id="c1"></canvas></div></div>
+   <div class="card"><b>Spokes (AAM): active vs deficit</b><div class="cv"><canvas id="c2"></canvas></div></div>
+  </section>
+  <h2>District ranking <small id="zf"></small></h2>
+  <div class="card"><div class="bar"><div class="seg" id="seg"><button data-m="dp" class="on">Doctor deficit %</button><button data-m="sp">Spoke deficit %</button><button data-m="avg">Avg consultations / active AAM</button><button data-m="cpd">Consultations / doctor</button></div></div><div class="cv t"><canvas id="c3"></canvas></div></div>
+  <h2>District-wise deficit report</h2>
+  <div class="card"><div class="bar"><input type="search" id="q" placeholder="Search district…"><button class="pb" id="clr">Show all zones</button></div>
+  <div class="tw"><table><thead><tr id="th"></tr></thead><tbody id="tb"></tbody></table></div>
+  <p class="m">Required doctors = Operational AAM ÷ 5 · Doctor deficit = Required − Active · Active AAM = Referred Summary facilities beginning with “SC ” (CH, PHC, UPHC and others excluded) · Active doctors = Received Summary rows of HUBs only (HUB UPHC and District Kolkata excluded) · Use Export → PDF to print.</p></div>
+ </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
