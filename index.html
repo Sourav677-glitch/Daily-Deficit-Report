@@ -19,10 +19,14 @@
   <label class="dz" id="d2"><span class="ic">📥</span><div><b>Received Summary</b><span id="n2">Hub doctor data · .xlsx</span></div><input type="file" id="f2" accept=".xlsx,.xls,.xlsm" hidden></label>
   <div class="act"><button class="go" id="go" disabled>Generate deficit report</button><button class="rs" id="rs">↺ Reset</button></div>
  </div>
- <div class="rt"><label>Report date<input type="date" id="rd"></label><label>Report time<input type="time" id="rtm" value="09:59"></label><div class="seg" id="tq"><button data-t="09:59">09:59 AM</button><button data-t="11:59">11:59 AM</button><button data-t="13:59">01:59 PM</button></div><span class="m" style="margin:0">Date and time printed on the report and PNG</span></div>
+ <div class="rt"><label>Report date<input type="date" id="rd"></label><label>Report time<input type="time" id="rtm" value="09:59"></label><div class="seg" id="tq"><button data-t="09:59">09:59 AM</button><button data-t="11:59">11:59 AM</button><button data-t="13:59">01:59 PM</button></div><span class="m" style="margin:0">Date and time printed on PNG and Excel reports</span></div>
  <div id="msg"></div></section>
  <div id="app">
-  <div class="card bar" style="margin-top:14px"><div><b>Export report</b><div class="m" style="margin:0">Professional PNG, ready to share on WhatsApp or print</div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pb pri" id="e1">⬇ Spoke deficit report (PNG)</button><button class="pb pri" id="e2">⬇ Doctor deficit report (PNG)</button></div></div>
+  <div class="card export-panel" style="margin-top:14px">
+   <div class="bar"><div><b>Export report</b><div class="m" style="margin:0">Ultra HD PNG and colour-coded Excel · choose statewide or a separate zone</div></div><label class="export-scope">Export scope <select id="exportZone"><option value="0">West Bengal (All zones)</option><option value="1">Zone I</option><option value="2">Zone II</option><option value="3">Zone III</option><option value="4">Zone IV</option><option value="5">Zone V</option><option value="6">Zone VI</option></select></label></div>
+   <div class="export-actions"><div><b>Spoke deficit</b><button class="pb pri" id="e1">⬇ HD PNG</button><button class="pb" id="x1">⬇ Excel</button></div><div><b>Doctor deficit</b><button class="pb pri" id="e2">⬇ HD PNG</button><button class="pb" id="x2">⬇ Excel</button></div></div>
+   <p class="m" style="margin:10px 0 0">PNG and Excel use the selected export scope, independent of the dashboard search and filter. For clearer WhatsApp sharing, send zone PNGs or attach as documents.</p>
+  </div>
   <h2>Statewide snapshot</h2><section class="g k" id="kpis"></section>
   <h2>At a glance</h2><section class="g dn"><div class="card"><b>Spoke (AAM) activation</b><div class="cv"><canvas id="c4"></canvas></div></div><div class="card"><b>Doctor staffing</b><div class="cv"><canvas id="c5"></canvas></div></div><div class="card"><b>Active AAM share by zone</b><div class="cv"><canvas id="c6"></canvas></div></div></section>
   <h2>Key insights</h2><section class="ins" id="ins"></section>
