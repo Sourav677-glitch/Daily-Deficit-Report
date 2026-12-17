@@ -123,7 +123,7 @@ function drawReport(kind,zone=0,model=reportData(kind,zone)){
    xx+=w});y+=h});
  c.fillStyle="#5b6785";c.textAlign="left";wrap(note,W-2*X0,500,19).forEach((line,i)=>fit(line,X0,y+25+i*25,W-2*X0,500,19));
  fit("Values are rounded to the nearest whole number. Red = deficit above 50%.",X0,y+79,W-2*X0,500,19);
- c.textAlign="right";c.fillStyle="#1d3fb0";fit("Telemedicine Deficit Intelligence Portal  ·  NHM West Bengal",W-X0,y+111,W-2*X0,700,19);
+ c.textAlign="right";c.fillStyle="#1d3fb0";fit("Telemedicine Deficit Portal  ·  NHM West Bengal",W-X0,y+111,W-2*X0,700,19);
  return cv;
 }
 function exportName(kind,zone,model){return (kind==="spoke"?"Spoke":"Doctor")+"_Deficit_Report_"+(zone?ZN[zone].replace(/ /g,"_"):"West_Bengal")+"_"+model.date+"_"+model.time.replace(/[: ]/g,"")}
@@ -170,7 +170,7 @@ function makeWorkbook(kind,zone=0,model=reportData(kind,zone)){
  const last=list.length+7;row(last+1,8,[]);
  row(last+2,36,band(last+2,0,N-1,note,style('EEF2F9','5B6785',11,false,'left',false,0)));
  row(last+3,24,band(last+3,0,N-1,'Values are rounded to the nearest whole number. Red = deficit above 50%.',style('EEF2F9','5B6785',11,false,'left',false,0)));
- row(last+4,24,band(last+4,0,N-1,'Telemedicine Deficit Intelligence Portal  ·  NHM West Bengal',style('EEF2F9','1D3FB0',11,true,'right',false,0)));
+ row(last+4,24,band(last+4,0,N-1,'Telemedicine Deficit Portal  ·  NHM West Bengal',style('EEF2F9','1D3FB0',11,true,'right',false,0)));
  const widths=sp?[10,35,22,24,23,23]:[10,35,19,23,19,19,23];
  const cf=(refs,op1,op2,base)=>refs.length?'<conditionalFormatting sqref="'+refs.join(' ')+'"><cfRule type="cellIs" dxfId="0" priority="'+base+'" operator="'+op1+'"><formula>0.5</formula></cfRule><cfRule type="cellIs" dxfId="1" priority="'+(base+1)+'" operator="'+op2+'"><formula>0.5</formula></cfRule></conditionalFormatting>':'';
  const sheet=xml('<worksheet xmlns="'+ns+'"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:'+end+(last+4)+'"/><sheetViews><sheetView showGridLines="0" workbookViewId="0"><pane ySplit="7" topLeftCell="A8" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A8" sqref="A8"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="20"/><cols>'+widths.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>'+rowsXml.join('')+'</sheetData><mergeCells count="'+merges.length+'">'+merges.map(m=>'<mergeCell ref="'+m+'"/>').join('')+'</mergeCells>'+cf(defRefs,'greaterThan','lessThanOrEqual',1)+cf(actRefs,'lessThan','greaterThanOrEqual',3)+'<pageMargins left="0.25" right="0.25" top="0.35" bottom="0.35" header="0.15" footer="0.15"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>');

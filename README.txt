@@ -1,4 +1,4 @@
-Telemedicine Deficit Intelligence Portal
+Telemedicine Deficit Portal
 
 1. Open index.html in Chrome or Edge (internet needed for charts/Excel libraries).
 2. Choose the daily Referred Summary and Received Summary (.xlsx), set the report date and time (09:59 AM, 11:59 AM or 01:59 PM; default 09:59 AM), press Generate.
